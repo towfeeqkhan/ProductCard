@@ -1,47 +1,61 @@
-import ProductImg from "../../assets/productcard-img.png";
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
+
+async function fetchProducts() {
+  const response = await axios.get("http://localhost:4000/products");
+  return response.data;
+}
 
 function ProductCard() {
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["products"],
+    queryFn: fetchProducts,
+  });
+
+  if (isLoading) {
+    return <p>Loading...</p>;
+  }
+
+  if (isError) {
+    return <p>Something went wrong</p>;
+  }
+
   return (
-    <div className="w-[340px] h-[485px] bg-[#282828] rounded-2xl shadow-white drop-shadow-[15px_15px_35px]">
-      <div className="h-[270px] w-full ">
-        <img
-          className="h-full w-full rounded-t-xl"
-          src={ProductImg}
-          alt="Product"
-        />
-      </div>
-      <div className="mt-1">
-        <h1 className="text-xl text-white text-center font-semibold">
-          Nike Shoes
-        </h1>
-        <div className="flex justify-center items-center mt-3">
-          <p className="text-white font-light text-lg mr-4">SIZE :</p>
-          <div className="flex justify-center items-center bg-white w-5 h-5 rounded-sm mr-3.5">
-            <p>6</p>
+    <>
+      {data.map((product) => (
+        <div className="w-[340px] h-[485px] bg-[#282828] rounded-2xl  shadow-white drop-shadow-[15px_15px_35px]">
+          <div className="h-[270px] w-full ">
+            <img className="h-full w-full" src={product.image} alt="Product" />
           </div>
-          <div className="flex justify-center items-center bg-white w-5 h-5 rounded-sm mr-3.5">
-            <p>7</p>
+          <div className="mt-1">
+            <h1 className="text-xl text-white text-center font-semibold">
+              {product.name}
+            </h1>
+            <div className="flex justify-center items-center mt-3">
+              <p className="text-white font-light text-lg mr-4">SIZE :</p>
+              {product.sizes.map((size) => (
+                <div className="flex justify-center items-center bg-white w-5 h-5 rounded-sm mr-3.5">
+                  <p>{size}</p>
+                </div>
+              ))}
+            </div>
+            <div className="flex justify-center items-center mt-3">
+              <p className="text-white font-light text-[17px] mr-4">COLOR :</p>
+              {product.colors.map((color) => (
+                <div
+                  className={`bg-[${color}] w-5.5 h-5.5 rounded-full mr-2`}
+                ></div>
+              ))}
+            </div>
           </div>
-          <div className="flex justify-center items-center bg-white w-5 h-5 rounded-sm mr-3.5">
-            <p>8</p>
-          </div>
-          <div className="flex justify-center items-center bg-white w-5 h-5 rounded-sm mr-3.5">
-            <p>9</p>
+          <div className="w-[95%] mx-auto mt-10">
+            <button className="bg-white w-full py-1.5 rounded-sm font-medium">
+              Buy Now
+            </button>
           </div>
         </div>
-        <div className="flex justify-center items-center mt-3">
-          <p className="text-white font-light text-[17px] mr-4">COLOR :</p>
-          <div className="bg-[#FF7800] w-5.5 h-5.5 rounded-full mr-2"></div>
-          <div className="bg-[#E43E0C] w-5.5 h-5.5 rounded-full mr-2"></div>
-          <div className="bg-[#715EF6] w-5.5 h-5.5 rounded-full mr-2"></div>
-        </div>
-      </div>
-      <div className="w-[95%] mx-auto mt-10">
-        <button className="bg-white w-full py-1.5 rounded-sm font-medium">
-          Buy Now
-        </button>
-      </div>
-    </div>
+      ))}
+    </>
   );
 }
 
