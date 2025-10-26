@@ -17,6 +17,7 @@
     "json-server": "^0.17.4",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "react-lazy-load-image-component": "^1.6.3",
     "tailwindcss": "^4.1.16"
   },
   "devDependencies": {

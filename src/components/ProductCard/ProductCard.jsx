@@ -1,5 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
+import { LazyLoadImage } from "react-lazy-load-image-component";
+import "react-lazy-load-image-component/src/effects/blur.css";
 
 async function fetchProducts() {
   const response = await axios.get("http://localhost:4000/products");
@@ -23,9 +25,17 @@ function ProductCard() {
   return (
     <>
       {data.map((product) => (
-        <div className="w-[340px] h-[485px] bg-[#282828] rounded-2xl  shadow-white drop-shadow-[15px_15px_35px]">
+        <div
+          key={product.id}
+          className="w-[340px] h-[485px] bg-[#282828] rounded-2xl  shadow-white drop-shadow-[15px_15px_35px]"
+        >
           <div className="h-[270px] w-full ">
-            <img className="h-full w-full" src={product.image} alt="Product" />
+            <LazyLoadImage
+              className="h-full w-full "
+              src={product.image}
+              alt="Product"
+              effect="blur"
+            />
           </div>
           <div className="mt-1">
             <h1 className="text-xl text-white text-center font-semibold">
