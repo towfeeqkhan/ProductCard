@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import "react-lazy-load-image-component/src/effects/blur.css";
+import LoadingSkeleton from "./LoadingSkeleton";
 
 async function fetchProducts() {
   const response = await axios.get("http://localhost:4000/products");
@@ -9,17 +10,13 @@ async function fetchProducts() {
 }
 
 function ProductCard() {
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ["products"],
     queryFn: fetchProducts,
   });
 
   if (isLoading) {
-    return <p>Loading...</p>;
-  }
-
-  if (isError) {
-    return <p>Something went wrong</p>;
+    return <LoadingSkeleton />;
   }
 
   return (
@@ -27,9 +24,9 @@ function ProductCard() {
       {data.map((product) => (
         <div
           key={product.id}
-          className="w-[340px] h-[485px] bg-[#282828] rounded-2xl  shadow-white drop-shadow-[15px_15px_35px]"
+          className="w-[340px] h-[485px] bg-[#282828] rounded-2xl shadow-white drop-shadow-[15px_15px_35px]"
         >
-          <div className="h-[270px] w-full ">
+          <div className="h-[270px] w-full">
             <LazyLoadImage
               className="h-full w-full "
               src={product.image}
@@ -53,7 +50,8 @@ function ProductCard() {
               <p className="text-white font-light text-[17px] mr-4">COLOR :</p>
               {product.colors.map((color) => (
                 <div
-                  className={`bg-[${color}] w-5.5 h-5.5 rounded-full mr-2`}
+                  style={{ backgroundColor: color }}
+                  className="w-5.5 h-5.5 rounded-full mr-2"
                 ></div>
               ))}
             </div>
